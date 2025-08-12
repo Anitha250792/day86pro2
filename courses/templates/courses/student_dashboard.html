@@ -1,0 +1,30 @@
+{% extends "courses/base.html" %}
+{% block content %}
+<h3>Student Dashboard</h3>
+<p>Username: {{ profile.user.username }}</p>
+<p>Bio: {{ profile.bio|default:"(no bio)" }}</p>
+
+<h4 class="mt-4">Enrollments</h4>
+{% if enrollments %}
+  <table class="table">
+    <thead><tr><th>Course</th><th>Enrolled at</th><th>Progress</th></tr></thead>
+    <tbody>
+      {% for e in enrollments %}
+        <tr>
+          <td>{{ e.course.title }}</td>
+          <td>{{ e.enrolled_at }}</td>
+          <td>
+            {% for p in e.progress.all %}
+              <div>{{ p.percent }}% (last: {{ p.last_accessed }})</div>
+            {% empty %}
+              <div class="text-muted">No progress yet</div>
+            {% endfor %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="text-muted">No enrollments yet.</p>
+{% endif %}
+{% endblock %}

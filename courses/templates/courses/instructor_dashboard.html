@@ -1,0 +1,16 @@
+{% extends "courses/base.html" %}
+{% block content %}
+<h3>Instructor Dashboard</h3>
+<p>Username: {{ profile.user.username }}</p>
+
+<h4 class="mt-4">Your Courses</h4>
+{% if courses %}
+  <ul class="list-group">
+    {% for c in courses %}
+      <li class="list-group-item">{{ c.title }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">You haven't created any courses yet.</p>
+{% endif %}
+{% endblock %}
